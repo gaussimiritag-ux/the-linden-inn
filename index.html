@@ -1,200 +1,70 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The Linden Inn — a ten-room inn in Hudson, New York</title>
-<meta name="description" content="A ten-room inn in Hudson, New York. Rooms from $215, breakfast included, open year round. Demo site.">
-<link rel="preload" href="fonts/d.woff2" as="font" type="font/woff2" crossorigin>
-<style>
-@font-face{font-family:'D';src:url('fonts/d.woff2') format('woff2');font-weight:600;font-display:swap}
-@font-face{font-family:'B';src:url('fonts/b.woff2') format('woff2');font-weight:400;font-display:swap}
-:root{--bg:#f4f0e8;--ink:#2a2723;--soft:#6b645a;--rule:#d8d0c1;--accent:#8a6a3c;--onaccent:#fdfaf3;
---panel:#2a2723;--panelink:#f3eee4;--step:clamp(18px,4vw,26px)}
-*{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:'B',system-ui,sans-serif;font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased}
-img{display:block;max-width:100%}
-a{color:inherit}
-a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
-.wrap{max-width:1100px;margin:0 auto;padding:0 var(--step)}
-h1,h2,h3,.num,.brand,.btn{font-family:'D',Georgia,serif}
-.top{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:16px 0;border-bottom:1px solid var(--rule);flex-wrap:wrap}
-.brand{font-weight:600;font-size:19px;letter-spacing:-.1px;text-decoration:none;line-height:1.1;text-transform:none}
-.brand em{display:block;font-style:normal;font-weight:400;font-size:12.5px;letter-spacing:.3px;color:var(--soft);margin-top:3px;text-transform:none}
-.topnav{display:flex;gap:16px;align-items:center;font-size:14.5px;color:var(--soft);flex-wrap:wrap}
-.topnav a{text-decoration:none}
-.topnav a:hover{color:var(--ink)}
-.hero{display:grid;grid-template-columns:1fr;gap:0}
-.hero-text{padding:32px 0 24px}
-.hero-ov{position:relative;margin:0 calc(-1 * var(--step))}
-.hero-ov img{width:100%;height:clamp(400px,68vh,600px);object-fit:cover;object-position:50% 50%}
-.hero-ov .ov{position:absolute;inset:auto 0 0 0;padding:26px var(--step) 22px;background:linear-gradient(rgba(0,0,0,0),rgba(0,0,0,.84) 58%);color:#fff}
-.hero-ov h1{color:#fff;max-width:22ch;margin-bottom:12px}
-.hero-ov .lede{color:rgba(255,255,255,.9);margin-bottom:18px}
-.hero-ov .cap{position:absolute;top:10px;right:12px;padding:0;color:rgba(255,255,255,.8);font-size:11px}
-.hero-c{text-align:center;padding:36px 0 24px;max-width:780px;margin:0 auto}
-.hero-c h1,.hero-c .lede{margin-left:auto;margin-right:auto}
-.hero-c .lede{max-width:52ch}
-.hero-f{margin:0 calc(-1 * var(--step))}
-.hero-f img{width:100%;height:clamp(230px,44vh,460px);object-fit:cover;object-position:50% 50%}
-.hero-f .cap{padding-left:var(--step)}
-h1{font-size:clamp(32px,5.8vw,52px);line-height:1.04;letter-spacing:-.4px;font-weight:600;margin:0 0 18px;max-width:16ch;text-transform:none}
-.lede{font-size:18.5px;color:var(--soft);margin:0 0 24px;max-width:46ch}
-.btn{display:inline-flex;align-items:center;gap:9px;background:var(--accent);color:var(--onaccent);text-decoration:none;
-font-weight:600;font-size:16px;padding:14px 20px;border:0;cursor:pointer;text-transform:none}
-.btn:hover{filter:brightness(1.07)}
-.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--rule)}
-.hero-img{display:flex;flex-direction:column;margin:0 calc(-1 * var(--step));min-height:0}
-.hero-img img{width:100%;flex:1 1 auto;min-height:260px;max-height:560px;object-fit:cover;object-position:50% 50%}
-.cap{font-size:12.5px;color:var(--soft);padding:7px var(--step) 0;font-style:italic;order:2}
-section{padding:52px 0 0}
-h2{font-size:clamp(22px,3.2vw,27px);letter-spacing:-.2px;font-weight:600;margin:0 0 8px;text-transform:none}
-.sub{color:var(--soft);margin:0 0 22px;max-width:52ch}
-.items{margin:0;padding:0;list-style:none;border-top:1px solid var(--rule)}
-.items li{display:grid;grid-template-columns:1fr auto;gap:2px 16px;padding:14px 0;border-bottom:1px solid var(--rule)}
-.items b{font-family:'D',Georgia,serif;font-weight:600;font-size:17px;letter-spacing:-.2px}
-.items .p{font-family:'D',Georgia,serif;font-weight:600;font-size:17px;white-space:nowrap}
-.items span:not(.p){grid-column:1/3;color:var(--soft);font-size:15.5px}
-.gallery{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 0}
-.gallery img{width:100%;height:100%;object-fit:cover;aspect-ratio:4/3}
-.gallery.one{grid-template-columns:1fr}
-.gallery.one img{aspect-ratio:16/9}
-.hours{margin:0;border-top:1px solid var(--rule);max-width:520px}
-.hours div{display:flex;justify-content:space-between;gap:18px;padding:11px 0;border-bottom:1px solid var(--rule);font-size:16px}
-.hours dt{color:var(--soft)}
-.hours dd{margin:0;font-family:'D',Georgia,serif;font-weight:600}
-.where{display:grid;grid-template-columns:1fr;gap:22px}
-.where address{font-style:normal;font-size:16.5px;line-height:1.6}
-form{margin:0;border-top:1px solid var(--rule);padding-top:20px;max-width:560px}
-.f{display:grid;gap:6px;margin-bottom:14px}
-label{font-size:14px;color:var(--soft)}
-input,textarea{font-family:inherit;font-size:16px;padding:12px 13px;border:1px solid var(--rule);background:#fff;color:var(--ink);border-radius:0}
-textarea{min-height:110px;resize:vertical}
-.ok{margin-top:14px;padding:14px 16px;border-left:3px solid var(--accent);background:var(--panel);color:var(--panelink);font-size:15px;display:none}
-.ok.on{display:block}
-footer{padding:40px 0 90px;font-size:14px;color:var(--soft)}
-footer b{color:var(--ink);font-family:'D',Georgia,serif}
-footer a{color:var(--ink)}
-.legal{margin-top:16px;padding-top:14px;border-top:1px solid var(--rule);font-size:12px;max-width:74ch;line-height:1.55}
-.callbar{display:none}
-@media(max-width:760px){
- .hero-img img{min-height:240px;max-height:360px}
- .gallery{grid-template-columns:1fr}
- .items li{grid-template-columns:1fr auto}
- .callbar{display:block;position:fixed;left:0;right:0;bottom:0;z-index:9;background:var(--panel);border-top:1px solid var(--rule)}
- .callbar a{display:flex;align-items:center;justify-content:center;gap:8px;min-height:56px;color:var(--panelink);text-decoration:none;font-family:'D',Georgia,serif;font-weight:600;font-size:17px;white-space:nowrap}
- .callbar span{font-family:'B',system-ui,sans-serif;font-weight:400;font-size:12px;opacity:.75}
-}
-@media(min-width:900px){
- .hero{grid-template-columns:1fr 1.05fr;align-items:stretch}
- .hero-text{padding:56px 46px 46px 0}
- .hero-img{margin-right:calc(-1 * max(var(--step), (100vw - 1100px)/2))}
- .hero-img img{min-height:520px;max-height:620px}
- .where{grid-template-columns:1fr 1fr}
- .enq{display:grid;grid-template-columns:.8fr 1.2fr;gap:44px;align-items:start}
- .enq form{margin:0;border-top:0;padding-top:0;max-width:none}
- .hero.rev{grid-template-columns:.95fr 1.05fr}
- .hero.rev .hero-img{margin-right:0;margin-left:calc(-1 * max(var(--step), (100vw - 1100px)/2))}
-}
-@media(max-width:400px){.callbar a{font-size:15.5px;gap:6px}.callbar span{font-size:11px}}
-</style>
-</style>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>The Linden Inn — ten rooms on Warren Street, Hudson, New York</title>
+<meta name="description" content="The Linden Inn is a ten-room inn at 62 Warren Street in Hudson, New York. Breakfast in the morning, a desk that answers, and a street worth walking.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%232f4636'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-size='19' text-anchor='middle' fill='%23f4efe6'%3EL%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="s.css">
 </head>
 <body>
-<div class="wrap">
-  <header class="top">
-    <a class="brand" href="#top">The Linden Inn<em>Hudson, New York</em></a>
-    <nav class="topnav"><a href="#what">Rooms</a><a href="#visit">Visit</a><a href="tel:+15185550177">(518) 555-0177</a></nav>
-  </header>
 
-  <div id="top"></div>
-  <div class="hero rev">
-    <figure class="hero-img"><img src="img/hero.jpg" alt="A warm hotel bedroom with a made bed and lamplight"><figcaption class="cap">Demo image, Pexels License.</figcaption></figure>
-    <div class="hero-text"><h1>Ten rooms, one street, no hurry</h1><p class="lede">A ten-room inn in a brick house on Warren Street. Breakfast in the morning, a garden in the back, and the train station ten minutes away on foot.</p><a class="btn" href="#enquire">Check a date</a></div>
-  </div>
+<header class="top">
+  <span class="mark">The Linden Inn</span>
+  <a class="tel" href="tel:+15185550177">(518) 555-0177</a>
+</header>
 
+<section class="hero">
+  <h1>Ten rooms,<br>one street,<br>no hurry.</h1>
+  <p class="lede">An inn in a brick building on Warren Street. Breakfast at half past seven, a desk that answers, and the rest of Hudson on foot.</p>
+</section>
 
-  <section id="what">
-    <h2>Rooms</h2>
-    <p class="sub">Rates are per night, breakfast included, two-night minimum on weekends.</p>
-    <ul class="items">
-      <li><b>Garden room</b><span class="p">from $215</span><span>Queen bed, onto the back garden.</span></li>
-      <li><b>Front room</b><span class="p">from $245</span><span>King bed, two tall windows on Warren.</span></li>
-      <li><b>Loft</b><span class="p">from $310</span><span>Top floor, sitting room, claw-foot bath.</span></li>
-      <li><b>The whole inn</b><span class="p">on request</span><span>Ten rooms, for a weekend or a wedding.</span></li>
-    </ul>
-  </section>
-  <section>
-    <div class="gallery">
-      <img src="img/a.jpg" alt="Breakfast laid out on a tray" loading="lazy">
-      <img src="img/b.jpg" alt="The house from the street" loading="lazy">
-    </div>
-  </section>
+<figure class="print">
+  <img src="img/room.jpg" alt="The front room: exposed brick, a wooden table, bookshelves, a red rug, afternoon light through the blinds." width="1600" height="1067">
+  <figcaption>The front room, four o'clock in November.</figcaption>
+</figure>
 
-  <section id="visit">
-    <h2>Hours and where to find us</h2>
+<section class="rooms" id="rooms">
+  <p class="label">The rooms</p>
+  <ul class="rates">
+    <li><span class="n">Garden room</span><span class="d">Ground floor, its own door to the yard.</span><span class="p">from $215</span></li>
+    <li><span class="n">Front room</span><span class="d">Two tall windows over the street, a deep chair.</span><span class="p">from $245</span></li>
+    <li><span class="n">Loft</span><span class="d">Top floor, pitched ceiling, the quietest room we have.</span><span class="p">from $310</span></li>
+    <li><span class="n">The whole inn</span><span class="d">Ten rooms, the kitchen, the yard. Ask us.</span><span class="p">on request</span></li>
+  </ul>
+  <p class="fine">Rates are for two, breakfast included, taxes added at checkout. Two nights minimum on weekends from May to October.</p>
+</section>
+
+<section class="house">
+  <h2>A house that was already here.</h2>
+  <p>The building went up in 1884 as a merchant's house and has been a boarding house, a dentist's office and, for a while, empty. We put the floors back, kept the brick, and stopped there. Ten rooms, one kitchen, no television in the parlour.</p>
+  <p>Breakfast is at the long table from half past seven: bread from the bakery two doors down, eggs, coffee that gets made again when it runs out. If you are leaving early, tell the desk the night before and there will be something wrapped for you.</p>
+</section>
+
+<section class="visit" id="visit">
+  <h2>Hours and directions</h2>
+  <div class="grid">
+    <dl class="hours">
+      <div><dt>Check in</dt><dd>3pm – 8pm</dd></div>
+      <div><dt>Check out</dt><dd>by 11am</dd></div>
+      <div><dt>Breakfast</dt><dd>7:30 – 10am</dd></div>
+      <div><dt>Front desk</dt><dd>7am – 9pm</dd></div>
+    </dl>
     <div class="where">
-      <div>
-        <dl class="hours">
-          <div><dt>Check in</dt><dd>3pm – 8pm</dd></div>
-          <div><dt>Check out</dt><dd>11am</dd></div>
-          <div><dt>Breakfast</dt><dd>7:30am – 10am</dd></div>
-          <div><dt>Front desk</dt><dd>7am – 9pm, year round</dd></div>
-        </dl>
-      </div>
-      <div>
-        <address>
-          <b>The Linden Inn</b><br>
-          62 Warren Street, Hudson, NY 12534<br>
-          <a href="tel:+15185550177">(518) 555-0177</a><br>
-          <a href="mailto:guassimimohamed35@gmail.com">guassimimohamed35@gmail.com</a>
-        </address>
-        <p class="sub" style="margin-top:14px">Ten minutes on foot from Hudson station, two hours from Penn Station on Amtrak.</p>
-      </div>
+      <p class="addr">62 Warren Street<br>Hudson, New York 12534</p>
+      <p><a href="tel:+15185550177">(518) 555-0177</a></p>
+      <p><a href="mailto:stay@thelindeninn.example?subject=Room%20enquiry">stay@thelindeninn.example</a></p>
+      <p class="fine">Two hours from the city by train. The station is a twelve minute walk, or call and we will send someone.</p>
     </div>
-  </section>
+  </div>
+</section>
 
-  <section id="enquire">
-   <div class="enq">
-    <div><h2>Check a date</h2>
-    <p class="sub">Tell us the dates and how many of you. We answer the same day, usually within the hour.</p></div>
-    <form id="f" novalidate>
-      <div class="f"><label for="n">Your name</label><input id="n" name="name" autocomplete="name" required></div>
-      <div class="f"><label for="e">Email</label><input id="e" name="email" type="email" autocomplete="email" required></div>
-      <div class="f"><label for="m">What do you need?</label><textarea id="m" name="message" required></textarea></div>
-      <button class="btn" type="submit">Ask about dates</button>
-      <p class="ok" id="ok">Thanks, <span id="who">friend</span>. Your email app should open with the message ready to send to guassimimohamed35@gmail.com. If nothing opened, <a id="mlink" href="mailto:guassimimohamed35@gmail.com">use this link</a>.</p>
-    </form>
-   </div>
-  </section>
+<footer class="foot">
+  <p class="fmark">The Linden Inn</p>
+  <p class="fine">A sample page built as a design example. The inn, the rates and the photograph are for demonstration only.</p>
+</footer>
 
-  <footer>
-    <div><b>The Linden Inn</b> · 62 Warren Street, Hudson, NY 12534 · <a href="tel:+15185550177">(518) 555-0177</a></div>
-    <p class="legal">Demo site for a fictional inn, built as a portfolio piece. No real business is represented. Photography from Pexels under the Pexels License; see CREDITS.md. Enquiries from this page reach the studio that built it.</p>
-  </footer>
-</div>
-
-<div class="callbar"><a href="tel:+15185550177">(518) 555-0177 <span>Front desk 7–9</span></a></div>
-
-<script>
-(function(){
-  var f=document.getElementById('f');
-  f.addEventListener('submit',function(ev){
-    ev.preventDefault();
-    var n=document.getElementById('n').value.trim(),
-        e=document.getElementById('e').value.trim(),
-        m=document.getElementById('m').value.trim();
-    if(!n||!e||!m){ f.querySelector('input:invalid,textarea:invalid')||alert('Please fill in your name, email and message.'); return; }
-    var subject=encodeURIComponent('Room enquiry');
-    var body=encodeURIComponent('Name: '+n+'\nEmail: '+e+'\n\n'+m);
-    var href='mailto:guassimimohamed35@gmail.com?subject='+subject+'&body='+body;
-    document.getElementById('who').textContent=n;
-    document.getElementById('mlink').href=href;
-    document.getElementById('ok').classList.add('on');
-    window.location.href=href;
-  });
-})();
-</script>
 </body>
 </html>
